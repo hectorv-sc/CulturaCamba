@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura Camba</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff6b35, #f7931e, #ffd23f);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-btn {
+            padding: 1.5rem;
+            border: none;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .category-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .turismo { background: linear-gradient(135deg, #4CAF50, #45a049); }
+        .gastronomia { background: linear-gradient(135deg, #FF9800, #f57c00); }
+        .cultura { background: linear-gradient(135deg, #9C27B0, #7b1fa2); }
+        .fiesta { background: linear-gradient(135deg, #E91E63, #c2185b); }
+
+        .question-screen {
+            display: none;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .category-indicator {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .score {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 2rem;
+            line-height: 1.4;
+        }
+
+        .answers {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .answer-btn {
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .answer-btn:hover {
+            border-color: #ff6b35;
+            background: #fff5f2;
+        }
+
+        .answer-btn.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .answer-btn.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        .final-score {
+            display: none;
+            text-align: center;
+        }
+
+        .final-score h2 {
+            color: #ff6b35;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .play-again-btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <!-- Pantalla principal -->
+        <div id="main-screen">
+            <div class="logo">🏛️ CULTURA CAMBA</div>
+            <div class="subtitle">¡Descubre todo sobre Santa Cruz de la Sierra!</div>
+            
+            <div class="categories">
+                <button class="category-btn turismo" onclick="startGame('turismo')">
+                    🏞️<br>TURISMO
+                </button>
+                <button class="category-btn gastronomia" onclick="startGame('gastronomia')">
+                    🍽️<br>GASTRONOMÍA
+                </button>
+                <button class="category-btn cultura" onclick="startGame('cultura')">
+                    🎭<br>CULTURA
+                </button>
+                <button class="category-btn fiesta" onclick="startGame('fiesta')">
+                    🎉<br>VIDA NOCTURNA
+                </button>
+            </div>
+        </div>
+
+        <!-- Pantalla de preguntas -->
+        <div id="question-screen" class="question-screen">
+            <button class="back-btn" onclick="goHome()">← Volver</button>
+            
+            <div class="question-header">
+                <div id="category-indicator" class="category-indicator"></div>
+                <div class="score">Puntos: <span id="score">0</span></div>
+            </div>
+
+            <div id="question-text" class="question-text"></div>
+            
+            <div id="answers" class="answers"></div>
+            
+            <button id="next-btn" class="next-btn" onclick="nextQuestion()">Siguiente Pregunta</button>
+        </div>
+
+        <!-- Pantalla de puntuación final -->
+        <div id="final-screen" class="final-score">
+            <h2>¡Juego Terminado!</h2>
+            <p>Tu puntuación final: <span id="final-score">0</span>/50</p>
+            <p id="final-message"></p>
+            <button class="play-again-btn" onclick="goHome()">Jugar de Nuevo</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = {
+            turismo: [
+                {
+                    question: "¿Cuál es el bioparque más famoso de Santa Cruz?",
+                    answers: ["Bioparque Güembé", "Parque Arenal", "Parque Urbano", "Parque Lomas de Arena"],
+                    correct: 0
+                },
+                {
+                    question: "¿Qué pueblo colonial está cerca de Santa Cruz y es famoso por sus misiones jesuíticas?",
+                    answers: ["San Javier", "Samaipata", "Vallegrande", "Comarapa"],
+                    correct: 0
+                },
+                {
+                    question: "¿Cómo se llama el centro histórico de Santa Cruz?",
+                    answers: ["Plaza 24 de Septiembre", "Casco Viejo", "Plaza Principal", "Centro Colonial"],
+                    correct: 0
+                },
+                {
+                    question: "¿Qué atractivo natural se encuentra en Samaipata?",
+                    answers: ["El Fuerte", "Las Cuevas", "El Cerro", "La Cascada"],
+                    correct: 0
+                },
+                {
+                    question: "¿Cuál es el río más importante que pasa cerca de Santa Cruz?",
+                    answers: ["Río Pirai", "Río Grande", "Río Mamoré", "Río Beni"],
+                    correct: 0
+                }
+            ],
+            gastronomia: [
+                {
+                    question: "¿Cuál es el plato típico más famoso de Santa Cruz?",
+                    answers: ["Majao", "Sopa de maní", "Silpancho", "Pique macho"],
+                    correct: 0
+                },
+                {
+                    question: "¿Qué restaurante es famoso por su parrilla en Santa Cruz?",
+                    answers: ["Los Hierros", "La Casona", "El Fogón", "La Estancia"],
+                    correct: 0
+                },
+                {
+                    question: "¿Cuál es la bebida tradicional cruceña hecha con maíz?",
+                    answers: ["Chicha", "Somó", "Api", "Mocochinchi"],
+                    correct: 0
+                },
+                {
+                    question: "¿Qué postre típico cruceño se hace con yuca?",
+                    answers: ["Cuñapé", "Sonso", "Masaco", "Locro"],
+                    correct: 0
+                },
+                {
+                    question: "¿En qué zona de Santa Cruz se concentran más restaurantes?",
+                    answers: ["Equipetrol", "Plan 3000", "Villa 1ro de Mayo", "Pampa de la Isla"],
+                    correct: 0
+                }
+            ],
+            cultura: [
+                {
+                    question: "¿Cuál es la danza típica más representativa de Santa Cruz?",
+                    answers: ["Carnavalito", "Sarao", "Cueca", "Taquirari"],
+                    correct: 3
+                },
+                {
+                    question: "¿Cómo se llama el carnaval cruceño?",
+                    answers: ["Carnaval de Santa Cruz", "Corso de Corsos", "Carnaval Camba", "Fiesta Grande"],
+                    correct: 1
+                },
+                {
+                    question: "¿Qué museo importante hay en Santa Cruz?",
+                    answers: ["Museo de Historia Natural", "Museo Guaraní", "Museo de Arte", "Museo Regional"],
+                    correct: 0
+                },
+                {
+                    question: "¿Cuál es el teatro principal de Santa Cruz?",
+                    answers: ["Teatro Municipal", "Teatro Lírico", "Teatro Nacional", "Teatro Principal"],
+                    correct: 0
+                },
+                {
+                    question: "¿Qué festival de música se celebra en Santa Cruz?",
+                    answers: ["Festival de la Canción", "Rock en el Parque", "Cosquín Cruceño", "Festival Camba"],
+                    correct: 2
+                }
+            ],
+            fiesta: [
+                {
+                    question: "¿Cuál es la discoteca más famosa de la Zona Norte?",
+                    answers: ["Theatro", "Adrenaline", "Studio 54", "Privilege"],
+                    correct: 0
+                },
+                {
+                    question: "¿En qué zona se concentra la vida nocturna de Santa Cruz?",
+                    answers: ["Equipetrol Norte", "Centro", "Plan 3000", "Zona Sur"],
+                    correct: 0
+                },
+                {
+                    question: "¿Qué tipo de música es más popular en las fiestas cruceñas?",
+                    answers: ["Cumbia", "Reggaeton", "Electrónica", "Todas las anteriores"],
+                    correct: 3
+                },
+                {
+                    question: "¿Cuál es el evento nocturno más grande del año en Santa Cruz?",
+                    answers: ["Carnaval", "Año Nuevo", "Festival de Verano", "Expocruz"],
+                    correct: 0
+                },
+                {
+                    question: "¿Cómo se llama la zona de bares y pubs más popular?",
+                    answers: ["Las Brisas", "Equipetrol", "Zona Rosa", "Boulevard"],
+                    correct: 1
+                }
+            ]
+        };
+
+        let currentCategory = '';
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        function startGame(category) {
+            currentCategory = category;
+            currentQuestionIndex = 0;
+            score = 0;
+            answered = false;
+            
+            document.getElementById('main-screen').style.display = 'none';
+            document.getElementById('question-screen').style.display = 'block';
+            document.getElementById('final-screen').style.display = 'none';
+            
+            updateCategoryIndicator();
+            showQuestion();
+        }
+
+        function updateCategoryIndicator() {
+            const indicator = document.getElementById('category-indicator');
+            const categoryNames = {
+                turismo: '🏞️ TURISMO',
+                gastronomia: '🍽️ GASTRONOMÍA', 
+                cultura: '🎭 CULTURA',
+                fiesta: '🎉 VIDA NOCTURNA'
+            };
+            
+            indicator.textContent = categoryNames[currentCategory];
+            indicator.className = `category-indicator ${currentCategory}`;
+        }
+
+        function showQuestion() {
+            const question = questions[currentCategory][currentQuestionIndex];
+            document.getElementById('question-text').textContent = question.question;
+            document.getElementById('score').textContent = score;
+            
+            const answersContainer = document.getElementById('answers');
+            answersContainer.innerHTML = '';
+            
+            question.answers.forEach((answer, index) => {
+                const button = document.createElement('button');
+                button.className = 'answer-btn';
+                button.textContent = answer;
+                button.onclick = () => selectAnswer(index);
+                answersContainer.appendChild(button);
+            });
+            
+            document.getElementById('next-btn').style.display = 'none';
+            answered = false;
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (answered) return;
+            
+            answered = true;
+            const question = questions[currentCategory][currentQuestionIndex];
+            const buttons = document.querySelectorAll('.answer-btn');
+            
+            buttons.forEach((button, index) => {
+                if (index === question.correct) {
+                    button.classList.add('correct');
+                } else if (index === selectedIndex && index !== question.correct) {
+                    button.classList.add('incorrect');
+                }
+                button.style.pointerEvents = 'none';
+            });
+            
+            if (selectedIndex === question.correct) {
+                score += 10;
+                document.getElementById('score').textContent = score;
+            }
+            
+            document.getElementById('next-btn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex >= questions[currentCategory].length) {
+                showFinalScore();
+            } else {
+                showQuestion();
+            }
+        }
+
+        function showFinalScore() {
+            document.getElementById('question-screen').style.display = 'none';
+            document.getElementById('final-screen').style.display = 'block';
+            document.getElementById('final-score').textContent = score;
+            
+            let message = '';
+            if (score >= 40) {
+                message = '¡Excelente! Eres un verdadero experto en cultura camba 🏆';
+            } else if (score >= 30) {
+                message = '¡Muy bien! Conoces bastante sobre Santa Cruz 👏';
+            } else if (score >= 20) {
+                message = 'No está mal, pero puedes aprender más sobre nuestra tierra 📚';
+            } else {
+                message = '¡Necesitas conocer más sobre Santa Cruz! ¡Vuelve a intentarlo! 💪';
+            }
+            
+            document.getElementById('final-message').textContent = message;
+        }
+
+        function goHome() {
+            document.getElementById('main-screen').style.display = 'block';
+            document.getElementById('question-screen').style.display = 'none';
+            document.getElementById('final-screen').style.display = 'none';
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98541d98e5168bb1',t:'MTc1ODkwMzkwOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
